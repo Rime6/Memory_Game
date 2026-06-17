@@ -18,8 +18,7 @@ A high-fidelity React web application for a color sequence memory game. Players 
 - **Game Mechanics:**
   - Sequence generation with increasing length
   - Real-time tile flash animations
-  - Web Audio API for sound effects (4 distinct frequencies)
-  - Responsive 2x2 CSS Grid layout
+  - Responsive 2x2 CSS Grid layout for beginner level, and 3x2 Grid for advanced level
   - Touch and mouse click support
 
 - **Visual Design:**
@@ -37,24 +36,6 @@ A high-fidelity React web application for a color sequence memory game. Players 
 - **react-icons** for UI icons
 - **Google Fonts** for typography
 - **Web Audio API** for sound generation
-
-## Project Structure
-
-```
-src/
-├── App.jsx                 # Main app with routing
-├── index.css               # Global styles
-├── main.jsx                # React entry point
-├── pages/
-│   ├── Home.jsx            # Setup page
-│   ├── Home.css
-│   ├── Game.jsx            # Main game page
-│   ├── Game.css
-│   ├── Results.jsx         # Results summary page
-│   └── Results.css
-└── hooks/
-    └── useChromaMatch.js   # Custom game logic hook
-```
 
 ## Setup & Installation
 
@@ -87,10 +68,10 @@ npm run build
 
 ## Performance Feedback
 
-- **0–3 rounds:** Keep Practicing 💪
-- **4–6 rounds:** Getting Sharp 🎯
-- **7–10 rounds:** Memory Master 🧠
-- **11+ rounds:** ChromaChampion ⚡
+- **0–3 rounds:** Keep Practicing
+- **4–6 rounds:** Getting Sharp
+- **7–10 rounds:** Memory Master
+- **11+ rounds:** ChromaChampion
 
 ## Responsive Design
 
@@ -131,7 +112,3 @@ Tiles resize gracefully using CSS `clamp()` and viewport units.
 ## Credits
 
 Designed for university UI/UX assignment.
-
-## License
-
-Private - All rights reserved.
