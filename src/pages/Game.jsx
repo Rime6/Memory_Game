@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import useChromaMatch from '../hooks/useChromaMatch';
 import { MdClose } from 'react-icons/md';
+import { GameSessionContext } from '../context/GameSessionContext';
 import './Game.css';
 
 const Game = () => {
@@ -18,6 +19,8 @@ const Game = () => {
   const tileCount = difficulty === 'advanced' ? 6 : 4;
 
   // Game logic hook
+  const { recordResult } = useContext(GameSessionContext);
+
   const {
     sequence,
     playerSequence,
@@ -32,7 +35,8 @@ const Game = () => {
     difficulty,
     flashSpeed,
     () => {
-      // onGameOver callback - navigate to results after a delay
+      // onGameOver callback - update session state then navigate to results
+      recordResult(score);
       setTimeout(() => {
         navigate('/results', {
           state: {
@@ -63,45 +67,47 @@ const Game = () => {
         <MdClose size={24} />
       </button>
 
-      {/* Status Bar */}
-      <div className="status-bar">
-        <div className="round-display">
-          <span className="label">Round</span>
-          <span className="value">{rounds}</span>
+      {/* Main Game Content Layout */}
+      <div className="game-layout">
+        {/* Live Score Tracker - Left Column */}
+        <div className="score-column">
+          <div className="live-score-card">
+            <span className="score-label">SCORE</span>
+            <span className="score-value">{score}</span>
+          </div>
         </div>
-        <div className="score-display">
-          <span className="label">Score</span>
-          <span className="value">{score}</span>
+
+        {/* Game Play Area - Right Column */}
+        <div className="gameplay-column">
+          {/* Phase Indicator */}
+          <div className="phase-indicator">
+            <p>{statusMessage}</p>
+          </div>
+
+          {/* Tile Grid */}
+          <div className="tile-grid" style={{ '--tile-grid-cols': tileCount === 6 ? 3 : 2 }}>
+            {Array.from({ length: tileCount }, (_, index) => (
+              <button
+                key={index}
+                className={`tile ${activeIndex === index ? 'active' : ''}`}
+                style={{
+                  backgroundColor: colors[index],
+                  cursor: isClickable ? 'pointer' : 'default',
+                }}
+                onClick={() => handleTileClick(index)}
+                disabled={!isClickable}
+                title={`Tile ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          {/* Game State Debug Info */}
+          <div className="game-info">
+            <p style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.4)' }}>
+              Difficulty: <strong>{difficulty}</strong> | Speed: <strong>{flashSpeed}</strong> | Theme: <strong>{tileTheme}</strong>
+            </p>
+          </div>
         </div>
-      </div>
-
-      {/* Phase Indicator */}
-      <div className="phase-indicator">
-        <p>{statusMessage}</p>
-      </div>
-
-      {/* Tile Grid */}
-      <div className="tile-grid">
-        {Array.from({ length: tileCount }, (_, index) => (
-          <button
-            key={index}
-            className={`tile ${activeIndex === index ? 'active' : ''}`}
-            style={{
-              backgroundColor: colors[index],
-              cursor: isClickable ? 'pointer' : 'default',
-            }}
-            onClick={() => handleTileClick(index)}
-            disabled={!isClickable}
-            title={`Tile ${index + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* Game State Debug Info (optional) */}
-      <div className="game-info">
-        <p style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.4)' }}>
-          Difficulty: <strong>{difficulty}</strong> | Speed: <strong>{flashSpeed}</strong> | Theme: <strong>{tileTheme}</strong>
-        </p>
       </div>
     </div>
   );

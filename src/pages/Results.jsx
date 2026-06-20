@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { GameSessionContext } from '../context/GameSessionContext';
 import './Results.css';
 
 const Results = () => {
@@ -8,12 +9,12 @@ const Results = () => {
   const state = location.state || {};
 
   // Extract results data
-  const score = state.score || 0;
-  const rounds = state.rounds || 0;
+  const score = typeof state.score === 'number' ? state.score : 0;
   const difficulty = state.difficulty || 'beginner';
   const flashSpeed = state.flashSpeed || 'medium';
   const tileTheme = state.tileTheme || 'neon';
   const colors = state.colors || ['#FF4136', '#00F5D4', '#FFD700', '#2ECC40'];
+  const { bestScore, streak } = useContext(GameSessionContext);
 
   // Determine performance label
   const getPerformanceLabel = (finalScore) => {
@@ -61,13 +62,18 @@ const Results = () => {
         {/* Result Card */}
         <div className="result-card">
           <div className="result-item">
-            <span className="result-label">Rounds Reached</span>
-            <span className="result-value">{rounds}</span>
+            <span className="result-label">Score</span>
+            <span className="result-value">{score}</span>
           </div>
 
           <div className="result-item">
-            <span className="result-label">Final Score</span>
-            <span className="result-value">{score}</span>
+            <span className="result-label">Best Score</span>
+            <span className="result-value">{bestScore}</span>
+          </div>
+
+          <div className="result-item">
+            <span className="result-label">Streak</span>
+            <span className="result-value">{streak}</span>
           </div>
 
           <div className="result-item">
